@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  backend:
+    platform: linux/amd64
+
+    build: ./hopin-backend/hopin-backend
+    container_name: hopin-backend
+
+    ports:
+      - "5000:5000"
+    environment:
+      # These override application.properties in Spring Boot
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/hopin_db
+      SPRING_DATASOURCE_USERNAME: postgres        # your PG user
+      SPRING_DATASOURCE_PASSWORD: 12345   # your PG password
+
+  frontend:
+    platform: linux/amd64
+
+    build: ./hopin-frontend
+    container_name: hopin-frontend
+
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
